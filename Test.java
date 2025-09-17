@@ -24,35 +24,118 @@ public class Test {
                 new Book("Harry Potter and the Sorcerer's Stone", "A magical journey begins", 10.00, Genre.CHILDREN),
         };
         while (true) {
-            System.out.println("Which genre of book you wanna see?");
-            System.out.println("Please enter the genre:");
-            String genre = In.nextLine();
-            ArrayList<Book> books = new ArrayList<>();
-            for (Book i : library){
-                if(genre.equalsIgnoreCase(i.getGenre().toString())){
-                    books.add(i);
-                } 
-            }
-            if(!books.isEmpty()){
-                System.out.println(books);
-                System.out.println("Which book you want to select?");
-                String title = In.nextLine();
-                for(Book i : library){
-                    if(title.equalsIgnoreCase(i.getTitle())){
-                        for(Book b : books){
-                            if(b.getTitle().equalsIgnoreCase(title)){
-                                System.out.println("You have selected " + b.getTitle());
-                                }
-                            }
+
+            System.out.println("1. Browse books");
+            System.out.println("2. Check out");
+            int choice = In.nextInt();
+            String space = In.nextLine();
+            if (choice == 1) {
+                System.out.println("Which genre of book you wanna see?");
+                System.out.println("Please enter the genre:");
+                String genre = In.nextLine();
+                ArrayList<Book> books = new ArrayList<>();
+                for (Book i : library) {
+                    if (genre.equalsIgnoreCase(i.getGenre().toString())) {
+                        books.add(i);
                     }
                 }
+                if (!books.isEmpty()) {
+                    boolean k = true;
+                    while (k) {
+                        for (Book e : books) {
+                            System.out.println(e);
+                        }
+                        System.out.println("Which book you want to select?");
+                        String title = In.nextLine();
+                        boolean found = false;
+                        for (Book b : books) {
+                            if (b.getTitle().equalsIgnoreCase(title)) {
+                                System.out.println("You have selected " + b.getTitle());
+                                System.out.println("How many books you want to check out");
+                                int quantity = In.nextInt();
+                                if (quantity > 0) {
+                                    System.out.println("You have added " + quantity + " The book: " + b.getTitle()
+                                            + " in your inventory");
+                                    for (int i = 0; i < quantity; i++) {
+                                        checkOutBooks.add(b);
+                                    }
+                                } else {
+                                    System.out.println("Invalid quantity");
+                                }
+                                found = true;
+                                k = false;
+                                String space1 = In.nextLine();
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            System.out.println("Invalid title");
+                        }
+                    }
+                } else {
+                    System.out.println("Invalid genre");
+                }
+            } else if (choice == 2) {
+                System.out.println("Invoice Summary:");
+                System.out.println("------------------------------------------------------------------");
+                System.out.println("--");
                 
-            } else{
-                System.out.println("Invalid genre");
+                Book fiction = new Book(null, null, choice, null),
+                        nonfiction = new Book(null, null, choice, null),
+                        mystery = new Book(null, null, choice, null),
+                        children = new Book(null, null, choice, null),
+                        science = new Book(null, null, choice, null);
+                int qtyFiction = 0, qtyNonFiction = 0, qtyMystery = 0, qtyChildren = 0, qtyScience = 0;
+                for (Book i : checkOutBooks) {
+                    if (i.getGenre().equals(Genre.FICTION)) {
+                        fiction = i;
+                        qtyFiction+=1;
+                        
+                    } else if (i.getGenre().equals(Genre.NON_FICTION)) {
+                        nonfiction = i;
+                        qtyNonFiction+=1;
+                    } else if (i.getGenre().equals(Genre.SCIENCE)) {
+                        science = i;
+                        qtyScience+=1;
+                    } else if (i.getGenre().equals(Genre.CHILDREN)) {
+                        children = i;
+                        qtyChildren+=1;
+                    } else {
+                        mystery = i;
+                        qtyMystery+=1;
+
+                    }
+                }
+                double Total= qtyFiction * fiction.getPrice()+ qtyNonFiction * nonfiction.getPrice() + qtyMystery * mystery.getPrice() + qtyScience * science.getPrice() + qtyChildren * children.getPrice();
+                // Print header
+                System.out.printf("%-15s | %-35s | %-3s | %-8s%n", "Genre", "Title", "Qty", "Subtotal");
+                System.out.println("Subtotal");
+                System.out.println("--------------------------------------------------------------------------");
+
+                // Print each genre if at least one book was checked out
+                if (qtyFiction > 0) {
+                    System.out.printf("%-15s | %-35s | %-3d | $%-7.2f%n", "Fiction", fiction.getTitle(), qtyFiction, qtyFiction * fiction.getPrice());
+                }
+                if (qtyNonFiction > 0) {
+                    System.out.printf("%-15s | %-35s | %-3d | $%-7.2f%n", "Non-fiction", nonfiction.getTitle(), qtyNonFiction, qtyNonFiction * nonfiction.getPrice());
+                }
+                if (qtyMystery > 0) {
+                    System.out.printf("%-15s | %-35s | %-3d | $%-7.2f%n", "Mystery", mystery.getTitle(), qtyMystery, qtyMystery * mystery.getPrice());
+                }
+                if (qtyScience > 0) {
+                    System.out.printf("%-15s | %-35s | %-3d | $%-7.2f%n", "Science", science.getTitle(), qtyScience, qtyScience * science.getPrice());
+                }
+                if (qtyChildren > 0) {
+                    System.out.printf("%-15s | %-35s | %-3d | $%-7.2f%n", "Children", children.getTitle(), qtyChildren, qtyChildren * children.getPrice());
+                }
+                System.out.println("-");
+                System.out.println("Total Amout Due: $"+Total  );
+                System.out.println("Thank you for shopping with us");
+                break;
             }
         }
-
-}}
+    }
+}
 
 enum Genre {
     FICTION,
